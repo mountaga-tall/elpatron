@@ -43,6 +43,15 @@ var R={
 en:[['Œuf au plat','fried egg'],['œuf au plat','fried egg'],['œufs','eggs'],['omelette','omelette'],['fromage','cheese'],['jambon','beef or turkey ham'],['légumes','vegetables'],['viande de bœuf','beef'],['viande','meat'],['poulet','chicken'],['crevettes','shrimp'],['crabe','crab'],['salade','salad'],['tomates','tomatoes'],['concombres','cucumbers'],['oignons','onions'],['poivrons','peppers'],['carottes','carrots'],['maïs','sweet corn'],['olives','olives'],['persil','parsley'],['menthe','mint'],['pain','bread'],['beurre','butter'],['huile d’olive','olive oil'],['sauce','sauce'],['frites','fries'],['riz','rice'],['pommes de terre','potatoes'],['purée','mashed potatoes'],['champignons','mushrooms'],['mozzarella','mozzarella'],['cheddar','cheddar'],['parmesan','parmesan'],['piment','chili'],['sucre','sugar'],['miel','honey'],['glace','ice cream'],['fruits','fruit'],['frais','fresh'],['fraîche','fresh'],['frappé','blended'],['crémeux','creamy'],['accompagné','served with'],['accompagnées','served with'],['maison','house-made'],['bouteille','bottle'],['verre','glass'],['plat','plate'],['grand','large'],['moyen','medium'],['nature','plain'],['spéciale','special'],['spécial','special'],['royale','royal'],['royal','royal'],['sans alcool','alcohol-free'],['alcoolisés','alcoholic'],['alcoolisé','alcoholic']]
 };
 
+Object.assign(EN_EXACT,{
+  "PEPPERONI FROMAGE":"PEPPERONI & CHEESE MANAKISH",
+  "Pepperoni et fromage.":"Pepperoni and cheese.",
+  "ZINGER BURGER":"ZINGER BURGER",
+  "Steak de blanc de poulet pané, cheddar, sauce BBQ, pâte à l’ail et salade.":"Breaded chicken breast steak, cheddar, BBQ sauce, garlic sauce and lettuce.",
+  "TAGLIATELLES PARISIENNE":"PARISIAN TAGLIATELLE",
+  "Tagliatelles à la sauce parisienne.":"Tagliatelle in Parisian sauce."
+});
+
 function tr(s){
  if(typeof s!=="string"||lang==="fr")return s;
  var exact=Object.assign({},U.en||{},EN_EXACT||{});

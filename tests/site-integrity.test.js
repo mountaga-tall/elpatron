@@ -78,3 +78,35 @@ test('every service-worker precache entry resolves to a real local asset', () =>
     assert.ok(existsAsPublishedPath(target), 'Missing service-worker precache asset: ' + asset);
   }
 });
+
+
+test('every localized app page loads the shared enhancements script', () => {
+  for (const locale of ['fr', 'en']) {
+    const pages = htmlFiles.filter(file => {
+      const relative = path.relative(root, file).replace(/\\\\/g, '/');
+      if (!(relative.startsWith(locale + '/') && relative.endsWith('.html'))) return false;
+      const html = fs.readFileSync(file, 'utf8');
+      return /<body\\b[^>]*\\bdata-shell(?:\\s|=|>)/i.test(html);
+    });
+    assert.ok(pages.length > 0, 'No localized app pages found for ' + locale);
+    for (const file of pages) {
+      const html = fs.readFileSync(file, 'utf8');
+      assert.match(html, /<script\\b[^>]*src=["'][^"']*enhancements\\.js(?:\\?[^"']*)?["'][^>]*>/i,
+        path.relative(root, file) + ' does not load enhancements.js');
+    }
+  }
+});
+
+test('new menu products have English names and descriptions', () => {
+  const source = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
+  for (const [french, english] of [
+    ['PEPPERONI FROMAGE', 'PEPPERONI & CHEESE MANAKISH'],
+    ['ZINGER BURGER', 'ZINGER BURGER'],
+    ['TAGLIATELLES PARISIENNE', 'PARISIAN TAGLIATELLE'],
+    ['Pepperoni et fromage.', 'Pepperoni and cheese.'],
+    ['Tagliatelles à la sauce parisienne.', 'Tagliatelle in Parisian sauce.']
+  ]) {
+    assert.ok(source.includes('"' + french + '":"' + english + '"'),
+      'Missing English translation for ' + french);
+  }
+});
