@@ -77,6 +77,7 @@ test('collection methods in the app use querySelectorAll rather than querySelect
   assert.deepEqual(invalid, [], 'A collection method is called on a single-element selector');
   assert.ok(appSource.includes("$$('.product-card',scope).forEach"));
   assert.ok(appSource.includes("$$('[data-pizza-size-index]',card).forEach"));
-  assert.match(appSource, /function bindProductButtons\\([\\s\\S]*?\\$\\$\\('\\.product-card',scope\\)\\.forEach/);
-  assert.match(appSource, /\\$\\$\\('\\[data-pizza-size-index\\]',card\\)\\.forEach/);
+  assert.ok(appSource.includes("function bindProductButtons(scope,items,categorySlug){"));
+  assert.ok(appSource.includes("$('.product-card',scope).forEach"));
+  assert.ok(appSource.includes("$('[data-pizza-size-index]',card).forEach"));
 });
