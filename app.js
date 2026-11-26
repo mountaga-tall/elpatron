@@ -445,7 +445,7 @@
       const productCategory=categorySlug||card.dataset.categorySlug||p.categorySlug||'';
       const options=productCategory==='pizzas'?pizzaPriceOptions(p):(Array.isArray(p.price)?p.price.filter(o=>o&&Number.isFinite(Number(o.amount))):[]);
       const option=options.slice().sort((a,b)=>Number(a.amount)-Number(b.amount))[0]||options[0];
-      $('[data-pizza-size-index]',card).forEach(priceButton=>{
+      $$('[data-pizza-size-index]',card).forEach(priceButton=>{
         priceButton.addEventListener('click',event=>{
           event.preventDefault();
           event.stopPropagation();

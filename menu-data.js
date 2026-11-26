@@ -140,6 +140,17 @@ window.EL_PATRON_MENU={
       "images": [
         "images/manaiches/jambonfromage.webp"
       ]
+    },
+    {
+      "name": "PEPPERONI FROMAGE",
+      "price": [
+        {
+          "label": "",
+          "amount": 3000
+        }
+      ],
+      "desc": "Pepperoni et fromage.",
+      "id": "manaiches-7"
     }
   ],
   "salades": [
@@ -754,6 +765,17 @@ window.EL_PATRON_MENU={
       "desc": "",
       "note": "La formule des plat est accompagnée de frites salade de choux, crudité, ketchup et piment.",
       "id": "burgers-10"
+    },
+    {
+      "name": "ZINGER BURGER",
+      "price": [
+        {
+          "label": "",
+          "amount": 4500
+        }
+      ],
+      "desc": "Steak de blanc de poulet pané, cheddar, sauce BBQ, pâte à l’ail et salade.",
+      "id": "burgers-11"
     }
   ],
   "tacos-kebab": [
@@ -986,6 +1008,17 @@ window.EL_PATRON_MENU={
       "images": [
         "images/pastas/alforno.webp"
       ]
+    },
+    {
+      "name": "TAGLIATELLES PARISIENNE",
+      "price": [
+        {
+          "label": "",
+          "amount": 7000
+        }
+      ],
+      "desc": "Tagliatelles à la sauce parisienne.",
+      "id": "pastas-7"
     }
   ],
   "plats": [

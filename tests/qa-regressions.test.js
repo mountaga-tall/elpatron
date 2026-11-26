@@ -7,7 +7,9 @@ const enhancements = fs.readFileSync('enhancements.js', 'utf8');
 const menuSource = fs.readFileSync('menu-data.js', 'utf8');
 const sandbox = { window: {} };
 vm.runInNewContext(menuSource, sandbox, { filename: 'menu-data.js' });
-const products = Object.values(sandbox.window.EL_PATRON_MENU).flat();
+const menu = sandbox.window.EL_PATRON_MENU;
+const products = Object.values(menu).flat();
+const appSource = fs.readFileSync('app.js', 'utf8');
 
 test('formula builder advertises the actual 3,000 FCFA taco XL upgrade in both languages', () => {
   assert.match(enhancements, /comboXL:'Passer en XL \(\+3 000 FCFA\)'/);
@@ -50,4 +52,28 @@ test('cart drawer routes to the checkout form before WhatsApp if contact details
   assert.match(handler, /if\(!details&&\(!String\(saved\.n\|\|''\)\.trim\(\)\|\|String\(saved\.tel\|\|''\)\.replace\(\/\\D\/g,''\)\.length<8\)\)/);
   assert.ok(handler.includes("location.href=(LANG==='en'?'/en':'/fr')+'/pages/panier.html';"), 'Missing route to the checkout details page');
   assert.match(handler, /if\(m==='l'&&!a\)/, 'Delivery must still require an address on the checkout form');
+});
+
+
+test('requested menu additions are present in their categories at the exact prices', () => {
+  const expected = [
+    { category: 'manaiches', id: 'manaiches-7', name: 'PEPPERONI FROMAGE', amount: 3000 },
+    { category: 'burgers', id: 'burgers-11', name: 'ZINGER BURGER', amount: 4500 },
+    { category: 'pastas', id: 'pastas-7', name: 'TAGLIATELLES PARISIENNE', amount: 7000 }
+  ];
+  for (const item of expected) {
+    const product = menu[item.category]?.find(entry => entry.id === item.id);
+    assert.ok(product, 'Missing ' + item.category + ' product ' + item.name);
+    assert.equal(product.name, item.name);
+    assert.equal(Number(product.price?.[0]?.amount), item.amount);
+    assert.equal(product.price.length, 1, item.name + ' should have one fixed price');
+  }
+});
+
+test('collection methods in the app use querySelectorAll rather than querySelector', () => {
+  const invalid = [...appSource.matchAll(/(^|[^$])\\$\\([^;\\n]*?\\)\\.(?:forEach|map|filter|find|reduce|some|every|flatMap)\\(/gm)]
+    .map(match => match[0]);
+  assert.deepEqual(invalid, [], 'A collection method is called on a single-element selector');
+  assert.match(appSource, /function bindProductButtons\\([\\s\\S]*?\\$\\$\\('\\.product-card',scope\\)\\.forEach/);
+  assert.match(appSource, /\\$\\$\\('\\[data-pizza-size-index\\]',card\\)\\.forEach/);
 });
