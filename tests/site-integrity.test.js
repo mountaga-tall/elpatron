@@ -110,3 +110,32 @@ test('new menu products have English names and descriptions', () => {
       'Missing English translation for ' + french);
   }
 });
+
+
+test('menu catalogue IDs, prices and product images are valid', () => {
+  const source = fs.readFileSync(path.join(root, 'menu-data.js'), 'utf8');
+  const match = source.match(/window\.EL_PATRON_MENU=(\{[\s\S]*?\n\});/);
+  assert.ok(match, 'Could not extract the menu catalogue');
+  const menu = JSON.parse(match[1]);
+  const ids = new Set();
+  for (const [category, products] of Object.entries(menu)) {
+    assert.ok(Array.isArray(products), category + ' must contain a product list');
+    for (const product of products) {
+      assert.ok(product.id, category + ' contains a product without an ID');
+      assert.ok(!ids.has(product.id), 'Duplicate product ID: ' + product.id);
+      ids.add(product.id);
+      if (!product.noteOnly) {
+        assert.ok(Array.isArray(product.price) && product.price.length > 0,
+          product.id + ' must have a price');
+        for (const option of product.price) {
+          assert.ok(Number.isFinite(Number(option.amount)) && Number(option.amount) > 0,
+            product.id + ' has an invalid price');
+        }
+      }
+      for (const image of product.images || []) {
+        const target = path.resolve(root, image);
+        assert.ok(existsAsPublishedPath(target), product.id + ' has a missing image: ' + image);
+      }
+    }
+  }
+});
