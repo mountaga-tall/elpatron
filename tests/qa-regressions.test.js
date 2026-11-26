@@ -71,9 +71,12 @@ test('requested menu additions are present in their categories at the exact pric
 });
 
 test('collection methods in the app use querySelectorAll rather than querySelector', () => {
-  const invalid = [...appSource.matchAll(/(^|[^$])\\$\\([^;\\n]*?\\)\\.(?:forEach|map|filter|find|reduce|some|every|flatMap)\\(/gm)]
-    .map(match => match[0]);
+  const invalid = appSource.split('\n').filter(line =>
+    line.includes('$(') && !line.includes('$$(') && /\.(?:forEach|map|filter|find|reduce|some|every|flatMap)\(/.test(line)
+  );
   assert.deepEqual(invalid, [], 'A collection method is called on a single-element selector');
+  assert.ok(appSource.includes("$$('.product-card',scope).forEach"));
+  assert.ok(appSource.includes("$$('[data-pizza-size-index]',card).forEach"));
   assert.match(appSource, /function bindProductButtons\\([\\s\\S]*?\\$\\$\\('\\.product-card',scope\\)\\.forEach/);
   assert.match(appSource, /\\$\\$\\('\\[data-pizza-size-index\\]',card\\)\\.forEach/);
 });
