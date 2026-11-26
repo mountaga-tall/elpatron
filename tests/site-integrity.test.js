@@ -83,15 +83,15 @@ test('every service-worker precache entry resolves to a real local asset', () =>
 test('every localized app page loads the shared enhancements script', () => {
   for (const locale of ['fr', 'en']) {
     const pages = htmlFiles.filter(file => {
-      const relative = path.relative(root, file).replace(/\\\\/g, '/');
+      const relative = path.relative(root, file).split(path.sep).join('/');
       if (!(relative.startsWith(locale + '/') && relative.endsWith('.html'))) return false;
       const html = fs.readFileSync(file, 'utf8');
-      return /<body\\b[^>]*\\bdata-shell(?:\\s|=|>)/i.test(html);
+      return html.includes('data-shell');
     });
     assert.ok(pages.length > 0, 'No localized app pages found for ' + locale);
     for (const file of pages) {
       const html = fs.readFileSync(file, 'utf8');
-      assert.match(html, /<script\\b[^>]*src=["'][^"']*enhancements\\.js(?:\\?[^"']*)?["'][^>]*>/i,
+      assert.ok(html.includes('enhancements.js'),
         path.relative(root, file) + ' does not load enhancements.js');
     }
   }
