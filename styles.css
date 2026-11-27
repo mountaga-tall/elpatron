@@ -1473,22 +1473,3 @@ body.ep-install-open{overflow:hidden}
  .ep-install-dialog,.ep-install-panel{transition:none}
 }
 
-
-/* Prize-wheel iframe inside the initial EL PATRÓN loader. */
-.app-loader-mark {
-  width:clamp(210px, 64vw, 276px);
-}
-.app-loader-mark iframe {
-  position:relative;
-  z-index:2;
-  display:block;
-  width:100%;
-  height:100%;
-  border:0;
-  border-radius:50%;
-  background:transparent;
-}
-.app-loader-ring {
-  z-index:3;
-  pointer-events:none;
-}
