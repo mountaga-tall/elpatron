@@ -15,10 +15,19 @@
       <img src="images/logo.webp" alt="EL PATRÓN" width="120" height="120" style="margin:0 auto 22px">
       <div style="font:600 2.6rem/1 'Cormorant Garamond',serif;color:#171313">EL PATRÓN</div>
       <p style="margin:12px auto 28px;color:#6d6662">Choisissez votre langue / Choose your language</p>
-      <nav style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px" aria-label="Choix de la langue">
+      <nav class="language-choice" aria-label="Choix de la langue">
         <a class="btn btn-primary" href="fr/">Français</a>
         <a class="btn btn-glass" href="en/">English</a>
+        <a class="btn btn-glass language-wheel" href="https://rouedelafortune-five.vercel.app/" target="_blank" rel="noopener noreferrer">Roue de la fortune</a>
       </nav>
+      <style>
+        .language-choice { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+        .language-choice .btn { min-width:0; padding-inline:8px; font-size:clamp(.72rem,2vw,.95rem); text-align:center; }
+        @media (max-width:480px) {
+          .language-choice { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          .language-choice .language-wheel { grid-column:1/-1; }
+        }
+      </style>
     </section>
   </main>
 </body>
